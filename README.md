@@ -50,6 +50,30 @@ Job Posts including the tests that create and delete a post: `$env:ALLOW_JOB_POS
 
 There is no required run order. The specs do not depend on each other: each one checks its own prerequisites and skips itself with a message if they are missing. Playwright runs the files one at a time (`workers: 1`) in alphabetical order, and that order is not intentional.
 
+### Suggested order (not required)
+
+The numbers match the CSV files in `test-cases/`. The order follows the user journey and goes from the safest specs to the ones that write. Run one step at a time and stop at the first surprise: the site is live.
+
+| # | Spec | CSV | Command |
+|---|---|---|---|
+| 1 | `landing.spec.ts` | `1-Landing Page.csv` | `npx playwright test tests/landing.spec.ts` |
+| 2 | `landing-buttons.spec.ts` | `2-Landing Buttons.csv` | `npx playwright test tests/landing-buttons.spec.ts` |
+| 3 | `jobs.spec.ts` | `3-Job Browsing.csv` | `npx playwright test tests/jobs.spec.ts` |
+| 4 | `register.spec.ts` | `4-Registration.csv` | `npx playwright test tests/register.spec.ts` |
+| 5 | `login.spec.ts` | `5-Login.csv` | `npx playwright test tests/login.spec.ts` |
+| 6 | `applicant-applications.spec.ts` (and `apply-job.spec.ts`) | `6-Applicant Portal.csv` | `npx playwright test tests/applicant-applications.spec.ts tests/apply-job.spec.ts` |
+| 7 | `admin-applications.spec.ts` | `7-HR Applications.csv` | `npx playwright test tests/admin-applications.spec.ts` |
+| 8 | `admin-applications-part2.spec.ts` | `8-HR Applications Part 2.csv` | `npx playwright test tests/admin-applications-part2.spec.ts` |
+| 9 | `hr-mpsb.spec.ts` | `9-HR-MPSB Panel.csv` | `npx playwright test tests/hr-mpsb.spec.ts` |
+| 10 | `calendar-schedules.spec.ts` | `10-Calendar Schedules.csv` | `npx playwright test tests/calendar-schedules.spec.ts` |
+| 11 | `email-templates.spec.ts` | `11-Email Templates.csv` | `npx playwright test tests/email-templates.spec.ts` |
+| 12 | `sms-templates.spec.ts` | `12-Sms Templates.csv` | `npx playwright test tests/sms-templates.spec.ts` |
+| 13 | `action-logs.spec.ts` | `13-Action Logs.csv` | `npx playwright test tests/action-logs.spec.ts` |
+
+- Steps 6 to 13 need `ADMIN_STORAGE_STATE`. Steps 1 to 3 need nothing, so they are the best first run.
+- The specs that write (`admin-job-posts.spec.ts` with `ALLOW_JOB_POST_WRITES=1`, `application-journey.spec.ts`, the full registration) are not in this list. Run them last and only when you decide to.
+- The saved login is a server-side module session: never run two of the admin specs at the same time, and do not open the site in another browser with the same login while a spec runs.
+
 Run a single spec with `npx playwright test tests/<file>`.
 
 | Spec | Covers | Needs (in `.env`) | Writes to the live site? |
@@ -105,7 +129,10 @@ Every test title starts with an ID that matches the test case document:
 ## Test case sheet scripts
 New cases go into the spec and, since 2026-11-23, into a CSV in `test-cases/` that is copied by hand into a tab of the "[QA 2026] Recruitment System" sheet (no new Apps Scripts). Google Sheets will not let a script copy the "Test Cases" tab (it holds a Table), so duplicate it by hand and rename the copy.
 - New CSVs have 11 columns: Test case ID, Title, Description, Pre-conditions, Test steps, Expected results, Status, Actual results, Bug Status, Severity, Notes. To fill a tab: clear sample rows from row 10, copy CSV columns A to J (no header) into column A at row 10, then copy column K (Notes) into column AC at row 10. (The older CSVs `1` to `5` have no Pre-conditions column.)
-- `test-cases/Applicant Portal.csv` (`TC-APPPORTAL-001` to `010`), `test-cases/HR Applications.csv` (`TC-APPADM-001` to `062`) and `test-cases/HR-MPSB Panel.csv` (`TC-MPSB-001` to `003`): tabs named `Applicant Portal`, `HR Applications` and `HR-MPSB Panel`.
+- The CSV files are numbered in the order of the user journey and of the spec list below. Tab names are the file names without the number:
+  - `6-Applicant Portal.csv` (`TC-APPPORTAL-001` to `010`), `7-HR Applications.csv` (`TC-APPADM-001` to `062`), `8-HR Applications Part 2.csv` (`TC-APPADM-063` to `092`, paste below the rows of file 7 or in its own tab), `9-HR-MPSB Panel.csv` (`TC-MPSB-001` to `003`).
+  - `10-Calendar Schedules.csv` (`TC-CAL-001` to `029`), `11-Email Templates.csv` (`TC-EMAIL-001` to `016`), `12-Sms Templates.csv` (`TC-SMS-001` to `012`), `13-Action Logs.csv` (`TC-LOGS-001` to `015`).
+  - Status in these new files: `Passed` and `Failed` were seen by hand on 2026-12-03, `Not run` was only written from the inventory.
 The Apps Script files below are the earlier approach.
 - `test-cases/create-test-case-tabs.gs`, function `fillTestCaseTabs`: Landing Page, Landing Buttons, Job Browsing, Registration, Login.
 - `test-cases/fill-job-posts-tab.gs`, function `fillJobPostsTab`: fills the `Job Posts` tab (TC-JP-001 to TC-JP-054). The tab must be named exactly `Job Posts`. A value the sheet's dropdowns reject is left empty and listed in the final message.

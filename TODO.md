@@ -12,7 +12,7 @@ Nothing from the application-flow tests has been run yet. The cases and results 
 | `tests/application-journey.spec.ts` | `TC-E2E-001` (start in the portal) and `TC-E2E-002` (start on the main page): apply, check applicant portal, check HR admin. Both `test.fixme` (Blocked) |
 | `tests/helpers/application-flow.ts` | shared helpers: module switch (waits for the new module), portal, admin and HR-MPSB entry, job card, counters |
 | `tests/fixtures/dummy-application-letter.pdf` | dummy file for the upload step |
-| `test-cases/Applicant Portal.csv`, `HR Applications.csv`, `HR-MPSB Panel.csv` | the cases for three new sheet tabs (11 columns, see "Sheet tabs" below) |
+| `test-cases/6-Applicant Portal.csv`, `7-HR Applications.csv`, `9-HR-MPSB Panel.csv` | the cases for three new sheet tabs (11 columns, see "Sheet tabs" below) |
 | `test-cases/fill-applications-tab.gs` | the first Apps Script, already run once for the `Application Flow` tab. New cases use CSVs instead of scripts |
 
 ## Sheet tabs (split by role, decided 2026-11-23)
@@ -38,7 +38,7 @@ Nothing from the application-flow tests has been run yet. The cases and results 
 Write all test cases and scripts first. The first Playwright run comes after that, when the user says so.
 1. **Sheet:** paste the three new CSVs into their tabs and delete the 16 old rows from `Application Flow` (see "Sheet tabs"). If the sheet rejects `Blocked` as a Status in `Application Flow`, add `Blocked` to the dropdown and set the 5 cases (`TC-APPLY-003`, `006`, `007`, `TC-E2E-001`, `002`) by hand.
 2. **Skipped or not inspected yet (pick up here on another PC):** see "Pickup list" below. `TC-APPPORTAL-004`, `005` and `TC-APPADM-006` are still `Not run`.
-   - `HR Applications.csv` now has 62 rows (`TC-APPADM-001` to `062`). If the tab already holds `001` to `014`, paste only rows `015` to `062` below them.
+   - `7-HR Applications.csv` now has 62 rows (`TC-APPADM-001` to `062`). If the tab already holds `001` to `014`, paste only rows `015` to `062` below them.
 3. **Cases for the rest of the system:** continue writing cases and CSVs for the parts of the system not covered yet. Follow the coverage rule in `CLAUDE.md` (inventory first, then cases). Recommended module order:
    1. Calendar Schedules (Set for interview feeds it)
    2. Exam Management, then Examinee Management (Attach Exam Types feeds them)
