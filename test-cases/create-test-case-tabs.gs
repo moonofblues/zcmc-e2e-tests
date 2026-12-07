@@ -736,13 +736,13 @@ const MODULES = [
     "TC-REG-032",
     "Submitting the registration opens the verification page",
     "Verify what happens after Confirm & Finalize",
-    "1. Tick the sworn statement\n2. Click Confirm & Finalize",
-    "The page opens /verify and asks the applicant to verify the email address",
+    "1. Open https://recruitment.zcmc.online/register and complete Steps 1 to 7 with PW TEST data (a real account is created at step 5, so use an email address of ours)\n2. Click Finish Registration, then Next on each tab and I Understand, Continue (Registration Prompt)\n3. In the Legal Affirmation dialog leave Email Address as the verification channel and tick 'I swear that all information provided is true, accurate, and complete.'\n4. Click Confirm & Finalize\n5. Wait for the page to change, then reload it",
+    "At step 5 the page opens /verify and asks the applicant to verify the email address (a code or link field and a way to resend it)",
     "Failed",
-    "The page moved to /verify, which is completely blank. No text, form or buttons are shown, also after a reload",
+    "Fails at step 5: the page moves to /verify, which is completely blank. No text, form or buttons are shown, also after a reload. The account itself was created",
     "Open",
     "High",
-    "Seen manually on 2026-11-20 with Email Address as the channel. Needs a developer to check. Playwright: register.spec.ts (full-registration group)"
+    "Seen manually on 2026-11-20 with Email Address as the channel. Needs a developer to check. Writes a real account: only with the go-ahead of the team. Verify the fix: /verify shows the verification form and TC-REG-033 onwards can be run. Playwright: register.spec.ts (full-registration group)"
    ],
    [
     "TC-REG-033",

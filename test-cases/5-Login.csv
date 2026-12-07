@@ -34,4 +34,4 @@ TC-LOGIN-015,An account without access to a portal cannot open it,Verify portal 
 3. Go back and click 'HRMPSB Board Portal'",Access is denied with a message or the user is sent back. The applicant-only account never reaches the admin or board pages,Not run,,,,Playwright: login.spec.ts. Behavior to confirm. Needs an applicant-only account
 TC-LOGIN-016,A newly registered account can log in,Verify login right after registration,"1. Register a new account (TC-REG-032)
 2. Verify the email address
-3. Open the login page and log in with the new account",The Portal Gateway opens,Not run,,,,Manual. Blocked: the /verify page is blank (TC-REG-032), so a new account cannot be verified yet
+3. Open the login page and log in with the new account",The Portal Gateway opens,Not run,,,,"Manual. Blocked: the /verify page is blank (TC-REG-032), so a new account cannot be verified yet"

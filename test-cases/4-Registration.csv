@@ -47,7 +47,7 @@ TC-REG-018,Year To earlier than Year From is rejected,Verify the education year 
 4. Click Next Step",The range is rejected with a message and the form stays on Step 3,Not run,,,,Playwright: register.spec.ts. Observed: the Year To list offers years earlier than Year From. Expected behavior is to confirm
 TC-REG-019,An education entry can be removed,Verify the delete button on an entry,"1. Open Step 3
 2. Click 'Add Education Entry'
-3. Click the red delete button on Education Entry #1",The entry disappears and 'No educational entries added yet' is shown again,Not run,,,,Playwright: register.spec.ts. The same delete button exists on Eligibility, Experience and Reference entries
+3. Click the red delete button on Education Entry #1",The entry disappears and 'No educational entries added yet' is shown again,Not run,,,,"Playwright: register.spec.ts. The same delete button exists on Eligibility, Experience and Reference entries"
 TC-REG-020,Step 4 Add Eligibility Entry shows the eligibility fields,Verify the eligibility step,"1. Open Step 4
 2. Click 'Add Eligibility Entry'","Step 4 of 7 (57% Completed) 'Civil Service & Professional Eligibility' shows 'No eligibility entries added yet'. After clicking, Eligibility Entry #1 shows Civil Service Eligibility / License Title, Rating (%), Date of Examination / Conferment, Place of Examination / Conferment, Date Released (optional) and Date of Validity (optional)",Not run,,,,Playwright: register.spec.ts. Titles include Career Service Professional (Second Level); Career Service Sub-Professional (First Level); PRC Board Passer; Bar Exam Passer; PD 907 (Honor Graduate) and others
 TC-REG-021,Empty eligibility entry cannot proceed,Verify required-field validation in an eligibility entry,"1. Open Step 4

@@ -51,10 +51,10 @@ function fillApplicationsFlowTab() {
       'A success message appears and the application is saved',
       'Blocked', 'Not reachable: blocked by TC-APPLY-006', '', '', A + '. Creates a real application. Selectors for the upload step are unknown until TC-APPLY-006 works'],
     ['TC-APPLY-008', 'No raw script text is shown on the Apply Now page', 'Verify the page is clean',
-      '1. Open /portal/apply-now\n2. Scroll below the table',
+      '1. Open the user menu (top right) > Switch Module > Applicant Portal\n2. In the top menu bar click Apply Now (https://recruitment.zcmc.online/portal/apply-now) and wait until the page has fully loaded\n3. Scroll to the very bottom, below the table',
       'Only the page content is shown',
-      'Failed', "JavaScript source text (\"... response = await fetch(fileUrl, { credentials: 'same-origin' }) ...\") is displayed under the table",
-      'Open', 'Low', A + MOD + '. Same kind of defect as TC-JP-044. The Playwright test uses test.fail until it is fixed'],
+      'Failed', "Fails at step 3: JavaScript source text (\"... response = await fetch(fileUrl, { credentials: 'same-origin' }) ...\") is displayed under the table",
+      'Open', 'Low', A + MOD + ". Same defect as TC-JP-044, TC-APPPORTAL-008 and TC-APPADM-060. Verify the fix: Ctrl+F for 'fetch(fileUrl' finds nothing. The Playwright test uses test.fail until it is fixed"],
 
     // ----- Applicant portal -----
     ['TC-APPPORTAL-001', 'The sidebar lists Apply Now, Track Applications, My Files and Account Settings', 'Verify the portal navigation',
