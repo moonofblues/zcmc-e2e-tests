@@ -62,6 +62,11 @@ Run a single spec with `npx playwright test tests/<file>`.
 | `apply-job.spec.ts` | Apply Now from the public page | a published job, `ADMIN_STORAGE_STATE` | No |
 | `applicant-applications.spec.ts` | Applicant Portal pages | `ADMIN_STORAGE_STATE`. The account needs access to the Applicant Portal module. TC-APPPORTAL-003 skips if the account already has applications | No |
 | `admin-applications.spec.ts` | HR Applications | `ADMIN_STORAGE_STATE` | No |
+| `admin-applications-part2.spec.ts` | HR Applications: sorting, column manager, View page tabs, Generate Reports, Review Auto-Rejections, Not Qualified tab (TC-APPADM-063 to 092). Several tests skip when the data is missing | `ADMIN_STORAGE_STATE` | No |
+| `calendar-schedules.spec.ts` | Calendar Schedules (TC-CAL-001 to 029). Opens the Set Interview Schedule dialog but only cancels it | `ADMIN_STORAGE_STATE` | No |
+| `email-templates.spec.ts` | Email Templates list and create form (TC-EMAIL-001 to 016) | `ADMIN_STORAGE_STATE` | No |
+| `sms-templates.spec.ts` | Sms Templates list and create form (TC-SMS-001 to 012) | `ADMIN_STORAGE_STATE` | No |
+| `action-logs.spec.ts` | Action Logs (TC-LOGS-001 to 015) | `ADMIN_STORAGE_STATE` | No |
 | `hr-mpsb.spec.ts` | HR MPSB Panel | `ADMIN_STORAGE_STATE` | No |
 | `admin-job-posts.spec.ts` | HR Job Posts | `ADMIN_STORAGE_STATE`. The create, publish and delete tests also need `ALLOW_JOB_POST_WRITES=1` | Only with `ALLOW_JOB_POST_WRITES=1` |
 | `application-journey.spec.ts` | Full apply-to-review journey | `RUN_APPLICATION_JOURNEY=1`, `ADMIN_STORAGE_STATE`, `E2E_APPLICANT_EMAIL` | Yes, creates a real application |
@@ -69,6 +74,8 @@ Run a single spec with `npx playwright test tests/<file>`.
 `ADMIN_STORAGE_STATE` is the saved login file; see Admin login below. The `.env` variables are listed at the end of this file.
 
 `TC-APPPORTAL-008` and `TC-APPPORTAL-009` are marked as expected failures (`test.fail`) for an open defect. A red result there is not a regression.
+
+The same applies to the other `test.fail` tests (open defects found on 2026-12-03: `TC-CAL-016`, `TC-SMS-004`, `TC-SMS-005`, `TC-LOGS-012`, `TC-LOGS-013`, `TC-APPADM-071`, `075` and `083`). The tests marked `test.fixme` are written but not run, because they save, send or download something. The five new specs have never been run: expect small selector fixes on the first run (spots marked `TODO`).
 
 ### The one shared dependency: a published job
 
