@@ -207,6 +207,8 @@ test.describe('Create Job Posts form (nothing is saved)', () => {
     await page.getByRole('option', { name: 'Step 2' }).click();
     const step2 = Number(await salary.inputValue());
     // Expected: a higher step pays at least as much. Observed on the live site: Step 1 = 38413, Step 2 = 36997.
+    // Retested by hand 2026-12-07: the expectation is right and the defect is in the salary data (Step 1 is from the 2024
+    // first tranche, Steps 2 to 8 from an older schedule; the 2026 third tranche for SG 15 is Step 1 42,178 and Step 2 42,594).
     expect(step2).toBeGreaterThanOrEqual(step1);
   });
 
