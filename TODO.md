@@ -1,5 +1,26 @@
 # TODO and handoff (updated 2026-12-07, to continue in a new session or on another PC)
 
+## Session notes, end of 2026-12-07 (read this first)
+**Done in this session**
+- Retested the open defects by hand on the live site (view-only). Result and the exact steps are in `DEFECTS-TO-CHECK.md`. TC-JP-022: the test is right, the salary data is wrong. TC-USERS-008 is worse than recorded (Active and Inactive both give 0 rows). TC-USERS-011 shows an error toast. TC-USERS-012 did not reproduce and is now Not run. TC-USERS-009 passes for the wrong reason. TC-DASH-021 is not proven.
+- Rewrote the steps of the 53 FAILED cases only (Pre-conditions, numbered steps with URLs, expected result per step, the step where it fails, "Verify the fix" in Notes): 38 CSV rows, 13 Job Posts cases in `fill-job-posts-tab.gs` / `update-job-posts-tab.gs`, `TC-REG-032` in `create-test-case-tabs.gs`, `TC-APPLY-008` in `fill-applications-tab.gs`. The passing and Not run cases (about 400) keep their old, shorter steps.
+- Fixed nine CSV rows that had an unquoted comma (columns were shifted).
+- Added `test-cases/24-Job Posts.csv` (74 rows, generated from the two Job Posts `.gs` files, which are now only history).
+- Added `npm run sheet:sync` (`scripts/sync-sheet.mjs`): copies the CSVs into the Google Sheet by Test case ID and header name, never writes Status of an existing row, never overwrites a filled cell with an empty one, never deletes. Dry run by default, `-- --apply` writes. README section "Sync the CSVs to Google Sheets". **Never run against the real sheet yet** (needs the service account setup).
+- Added the `/wrap-up` command (`.claude/commands/wrap-up.md`): notes, commit, push and a prompt for the next session.
+
+**To do next, in this order**
+1. Set up `sheet:sync` (README: service account, key saved as `google-service-account.json`, `GOOGLE_SHEET_ID` in `.env`, sheet shared with the service account as Editor). Run `npm run sheet:sync` (dry run) and read it. Fix tab names it cannot find in `TAB_NAMES`. Then `npm run sheet:sync -- --apply`.
+2. The sync does not write Status. Set by hand in the sheet: `TC-USERS-012` = Not run. Check `TC-USERS-009` and `TC-DASH-021` notes arrived.
+3. Check `4-Registration.csv` row `TC-REG-032`: its new steps were written in `create-test-case-tabs.gs`, the CSV may still hold the old text. `TC-APPLY-008` has no CSV (tab `Application Flow`): edit that row in the sheet by hand or add a CSV.
+4. Job Posts: from now on edit `24-Job Posts.csv`, not the `.gs` files. The Job Posts cases that write (`TC-JP-046`, `048`, `059`, `065` to `069`) need a PW TEST post: ask before `ALLOW_JOB_POST_WRITES=1`.
+5. Retest by hand (not repeated on 2026-12-07): `TC-DASH-004` (maybe a wrong expectation), `TC-DASH-021`, `TC-SET-004`, `TC-XTRA-009`, `TC-APPX-004/005/007/014/019/020`, `TC-MPSBX-006`, and the older failed cases (`TC-CAL-016/026`, `TC-SMS-004/005`, `TC-LOGS-012/013`, `TC-APPADM-029/040/060/062/071/075/083`, `TC-APPPORTAL-008/009`). Their new steps use the earlier observations. `TC-EXMEE-020`: the 110% weight test was not repeated.
+6. Known small bug, not fixed (needs a go-ahead): `scripts/run-ordered.mjs` line 74 has `/d+ passed/` and `/d+ skipped/`, they need `\d`. The SKIP detection does not work.
+7. Optional: rewrite the steps of the passing and Not run cases the same way (the user limited the 2026-12-07 work to failed cases).
+8. First run of the read-only specs (files 14 to 23 have never been run): only when the user says so, with `ADMIN_STORAGE_STATE` set.
+
+**Left uncommitted on purpose:** the tracked `test-results/` files (Playwright output).
+
 Nothing from the application-flow tests or the specs added on 2026-12-03 has been run yet. The cases and results below come from hand walk-throughs of the live site on 2026-11-20, 2026-11-23 and 2026-12-03. The current goal is to write the test cases and scripts for the whole system first, then run the tests (only when the user says so).
 
 ## Status of the coverage work (2026-12-07)
@@ -12,7 +33,18 @@ Files added on 2026-12-03 to 2026-12-07. All CSVs have the 11 columns and are nu
 | `11-Email Templates.csv` | `tests/email-templates.spec.ts` | `TC-EMAIL-001` to `016` |
 | `12-Sms Templates.csv` | `tests/sms-templates.spec.ts` | `TC-SMS-001` to `012` |
 | `13-Action Logs.csv` | `tests/action-logs.spec.ts` | `TC-LOGS-001` to `015` |
+| `14-Exam Management.csv` | `tests/exam-management.spec.ts` | `TC-EXAM-001` to `038` |
+| `15-Examinee Management.csv` | `tests/examinee-management.spec.ts` | `TC-EXMEE-001` to `024` |
+| `16-Users.csv` | `tests/users.spec.ts` | `TC-USERS-001` to `017` |
+| `17-HRMPSB.csv` | `tests/hrmpsb-list.spec.ts` | `TC-HRMPSB-001` to `013` |
+| `18-Administrators.csv` | `tests/administrators.spec.ts` | `TC-ADMIN-001` to `011` |
+| `19-Dashboard.csv` | `tests/dashboard.spec.ts` | `TC-DASH-001` to `020` (Dashboard, Position-Based Hiring Analytics, Application Trends) |
+| `20-Settings.csv` | `tests/settings.spec.ts` | `TC-SET-001` to `021` |
+| `21-Admin Extras.csv` | `tests/admin-extras.spec.ts` | `TC-XTRA-001` to `013` (Job Posts list gaps, email template Edit page, Exam Result dialog) |
+| `22-Applicant Portal Extras.csv` | `tests/applicant-portal-extras.spec.ts` | `TC-APPX-001` to `023` (Examinations bell, job details dialog, Apply Now search, My Files, Account Settings, module switch) |
+| `23-HRMPSB Panel Extras.csv` | `tests/hrmpsb-panel-extras.spec.ts` | `TC-MPSBX-001` to `009` |
 
+- Files 14 to 23 were written on 2026-12-07 from hand inventories. Later the same day, new cases were added to files 15 (`TC-EXMEE-025` to `029`), 16 (`TC-USERS-018`, `019`), 19 (`TC-DASH-021`) and existing ones were turned from Not run to Passed: `TC-USERS-015`, `TC-HRMPSB-011`, `TC-ADMIN-010`, `TC-DASH-015`, `TC-SET-003`, `TC-SET-004`. They share `tests/helpers/admin-modules.ts`. All are read-only: dialogs are opened and cancelled, never confirmed.
 - Helper: `tests/helpers/admin-pages.ts` (admin paths, open the first application, tab counts).
 - In the CSVs `Passed` and `Failed` were seen by hand on 2026-12-03. `Not run` was only written from the inventory (needs a save, a send or data we do not have). In the specs, open defects use `test.fail` and the `Not run` cases use `test.fixme`.
 - `npx playwright test --list` loads the five new specs (102 tests). They have never been run: expect small selector fixes (spots marked `TODO`: the calendar day cells `[data-date]`, the Action Logs filter dropdowns, the red-dot tooltip, the editor toolbar).
@@ -20,7 +52,14 @@ Files added on 2026-12-03 to 2026-12-07. All CSVs have the 11 columns and are nu
 
 **Inspected end to end (cases and specs written):** Calendar Schedules, Email Templates (list and create form), Sms Templates (list and create form), Action Logs, and in Applications: sort buttons, column manager, View page tabs, Generate Reports, Review Auto-Rejections, Not Qualified tab.
 
-**Inspected only partly, so NO cases or specs yet (finish the inventory first):**
+**Update 2026-12-07 (later):** the modules in the two lists below were inspected and now have CSVs and specs (files 14 to 21 in the table above). The lists are kept as the record of what was NOT tried, which is the remaining inventory work:
+- Deliberately NOT clicked on 2026-12-07 because they send a message or call an outside service (do them only with a test examinee of ours, with the user's go-ahead): Notify Candidate (row), Dispatch Notifications (bulk), Verify Now in the PhilSys dialog, Generate RDR, Download (saves a file). Notify Candidate was also refused by the permission classifier.
+- Not tried yet: Trainings, Voluntary Works and References tabs on the applicant Account Settings, the Update File upload form (needs an application with an open deadline), Track Applications with an application, the Online Examination Notice (needs an active exam), the HR-MPSB Panel with a published job with applicants (blocked by `TC-MPSB-003`).
+- Retested by hand on 2026-12-07 and confirmed (details and exact steps in `DEFECTS-TO-CHECK.md` and in each case): Users Status filter returns 0 rows for Active and for Inactive (`TC-USERS-008`, so `TC-USERS-009` passes for the wrong reason); PhilSys filter shows an error toast and does not filter (`TC-USERS-011`); Job Posts Status sort does nothing (`TC-XTRA-004`); Application Trends error toast (`TC-DASH-019`); `TC-JP-022` salary data wrong. `TC-USERS-012` (Reset) did not reproduce and is now Not run.
+- Still to retest by hand: Dashboard Total Applicants 8 against 14 users (maybe a wrong expectation: ask what "active" means); Manage Disqualified opening the plain Applications list (`TC-DASH-021`); Settings Two-Factor tab blank once (`TC-SET-004`); applicant View File showing nothing (`TC-APPX-014`); applicant Account Settings with no Save button (`TC-APPX-019`).
+- New defects and questions from the applicant and HR-MPSB inventory (2026-12-07): the Apply Now table shows `XX - Surgery Complex` while the job dialog shows `Medical Service` (`TC-APPX-004`); `2 vacancyies` typo (`TC-APPX-005`); the Apply Now no-match message says there are no open positions at all (`TC-APPX-007`); empty profile tabs show only a heading (`TC-APPX-020`); the module switch message reads `Switched to hrmpsb module` (`TC-MPSBX-006`); the test account has a submitted document but Track Applications shows 0 applications (ask the team).
+
+**(Old list, 2026-12-03 to 12-07) Inspected only partly, so NO cases or specs yet (finish the inventory first):**
 - Exam Management (`/admin/exam-templates`): list columns, row links, the builder (`/admin/exams/create`, `/admin/exams/N/manage`) with its two tabs and defaults, and the preview (`/admin/exams/N/preview`) were seen. Not tried: the four sort buttons, column manager, search, bulk select, Duplicate and Delete (they may act at once: ask first), what each question type adds, Save validation.
 - Examinee & Session Management (`/admin/exam-examinees`): header, selectors, chips, stat cards, roster toolbar, Attach Applicants dialog (cancelled), Score Calculator (weights 70/30, 110% warning), Batch History tab were seen. Not tried: both selectors' options, Filter, Column manager, Rename Batch, Reset for New Batch and Start New Batch (they change data), Remove from Batch.
 - Users (`/admin/users-list`): columns, toolbar, filter panel and the applicant details page (`/admin/users-list/N`) were seen. Not tried: applying the filter, search, paging, bulk select, Verify via PhilSys (acts on a real record).
@@ -66,7 +105,7 @@ Files added on 2026-12-03 to 2026-12-07. All CSVs have the 11 columns and are nu
 
 ## To do next (in order)
 Write all test cases and scripts first. The first Playwright run comes after that, when the user says so.
-0. **Start here (2026-12-07):** finish the inventory of the "Inspected only partly" and "Never inspected" modules listed in "Status of the coverage work", then write the numbered CSV (from `14-`) and the spec for each one, in that order, and show the inventory to the user first (rule in `CLAUDE.md`). The five CSVs and the sheet pasting of files `8` and `10` to `13` are not confirmed as pasted into the sheet yet.
+0. **Start here (2026-12-07):** files 14 to 21 are written. Finish the "Not tried by hand yet" list in "Status of the coverage work" (add rows to the matching CSV and spec, or a new file from `22-`), show the inventory to the user first (rule in `CLAUDE.md`), then do the first run of files 14 to 21 when the user says so. The five CSVs and the sheet pasting of files `8` and `10` to `13` are not confirmed as pasted into the sheet yet.
 1. **Sheet:** the user said on 2026-12-03 that this item is done (the three CSVs were pasted). Not re-checked. Original text: paste the three new CSVs into their tabs and delete the 16 old rows from `Application Flow` (see "Sheet tabs"). If the sheet rejects `Blocked` as a Status in `Application Flow`, add `Blocked` to the dropdown and set the 5 cases (`TC-APPLY-003`, `006`, `007`, `TC-E2E-001`, `002`) by hand.
 2. **Skipped or not inspected yet (pick up here on another PC):** see "Pickup list" below. `TC-APPPORTAL-004`, `005` and `TC-APPADM-006` are still `Not run`.
    - `7-HR Applications.csv` now has 62 rows (`TC-APPADM-001` to `062`). If the tab already holds `001` to `014`, paste only rows `015` to `062` below them.
