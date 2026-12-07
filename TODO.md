@@ -1,6 +1,36 @@
-# TODO and handoff (updated 2026-11-23, to continue on another PC)
+# TODO and handoff (updated 2026-12-07, to continue in a new session or on another PC)
 
-Nothing from the application-flow tests has been run yet. The cases and results below come from hand walk-throughs of the live site on 2026-11-20 and 2026-11-23. The current goal is to write the test cases and scripts for the whole system first, then run the tests.
+Nothing from the application-flow tests or the specs added on 2026-12-03 has been run yet. The cases and results below come from hand walk-throughs of the live site on 2026-11-20, 2026-11-23 and 2026-12-03. The current goal is to write the test cases and scripts for the whole system first, then run the tests (only when the user says so).
+
+## Status of the coverage work (2026-12-07)
+Files added on 2026-12-03 to 2026-12-07. All CSVs have the 11 columns and are numbered in the order of the README "Suggested order" table. `npm run test:ordered` runs the specs in that order (`-- --list` only prints the steps).
+
+| CSV | Spec | Cases |
+|---|---|---|
+| `8-HR Applications Part 2.csv` | `tests/admin-applications-part2.spec.ts` | `TC-APPADM-063` to `092`: sorting, column manager, View page tabs, Job Position Details, View File, Generate Reports, Review Auto-Rejections, Not Qualified tab |
+| `10-Calendar Schedules.csv` | `tests/calendar-schedules.spec.ts` | `TC-CAL-001` to `029` |
+| `11-Email Templates.csv` | `tests/email-templates.spec.ts` | `TC-EMAIL-001` to `016` |
+| `12-Sms Templates.csv` | `tests/sms-templates.spec.ts` | `TC-SMS-001` to `012` |
+| `13-Action Logs.csv` | `tests/action-logs.spec.ts` | `TC-LOGS-001` to `015` |
+
+- Helper: `tests/helpers/admin-pages.ts` (admin paths, open the first application, tab counts).
+- In the CSVs `Passed` and `Failed` were seen by hand on 2026-12-03. `Not run` was only written from the inventory (needs a save, a send or data we do not have). In the specs, open defects use `test.fail` and the `Not run` cases use `test.fixme`.
+- `npx playwright test --list` loads the five new specs (102 tests). They have never been run: expect small selector fixes (spots marked `TODO`: the calendar day cells `[data-date]`, the Action Logs filter dropdowns, the red-dot tooltip, the editor toolbar).
+- Priority and Type are at the start of the Notes column (the sheet has no columns for them).
+
+**Inspected end to end (cases and specs written):** Calendar Schedules, Email Templates (list and create form), Sms Templates (list and create form), Action Logs, and in Applications: sort buttons, column manager, View page tabs, Generate Reports, Review Auto-Rejections, Not Qualified tab.
+
+**Inspected only partly, so NO cases or specs yet (finish the inventory first):**
+- Exam Management (`/admin/exam-templates`): list columns, row links, the builder (`/admin/exams/create`, `/admin/exams/N/manage`) with its two tabs and defaults, and the preview (`/admin/exams/N/preview`) were seen. Not tried: the four sort buttons, column manager, search, bulk select, Duplicate and Delete (they may act at once: ask first), what each question type adds, Save validation.
+- Examinee & Session Management (`/admin/exam-examinees`): header, selectors, chips, stat cards, roster toolbar, Attach Applicants dialog (cancelled), Score Calculator (weights 70/30, 110% warning), Batch History tab were seen. Not tried: both selectors' options, Filter, Column manager, Rename Batch, Reset for New Batch and Start New Batch (they change data), Remove from Batch.
+- Users (`/admin/users-list`): columns, toolbar, filter panel and the applicant details page (`/admin/users-list/N`) were seen. Not tried: applying the filter, search, paging, bulk select, Verify via PhilSys (acts on a real record).
+- HRMPSB (`/admin/h-r-m-p-s-b-s`): list and the create form were seen. Choosing a name fills Position, Email, Phone and Office after about a second. The form warns about unsaved changes. Not tried: search, filter, Delete.
+
+**Never inspected:** Administrators (`/admin/users`), Dashboard (`/admin/admin-dashboard`), Settings (`/admin/settings`), the Job Posts list (the older `admin-job-posts.spec.ts` exists), the applicant side extras (bell, Examinations popup, Security & Account Settings), the Exam Result "Manage Room & Controls" link, the email template Edit page.
+
+**New defects and questions found 2026-12-03 (all Low, Open, in the CSVs):** Escape with a dropdown open closes the whole Set Interview Schedule dialog (`TC-CAL-016`); Total Recorded shows 3 but no event is visible from September to December (`TC-CAL-026`, ask what it counts); a past date still opens the scheduling dialog (`TC-CAL-018`, ask the rule); the SMS form has no required mark on Assign status and no character counter (`TC-SMS-004`, `005`); Action Logs shows a long raw file link for Viewed File and "Unknown User" for HRMPSB logins (`TC-LOGS-012`, `013`); the View page shows a raw number for Year Graduated and blank panels for empty Experiences and Vol. Work (`TC-APPADM-071`, `075`); the empty report search reads "No reports generations" (`TC-APPADM-083`); the exam builder accepts a passing percentage of 150 and a negative-looking time limit (not saved); the Score Calculator keeps Save Results enabled when the weights total 110%.
+
+**Working notes for browser sessions:** the saved login is lost when Chrome is closed: log in by hand (Security Verification), then choose the Admin / Staff Portal at the Portal Gateway. A "Leave site?" dialog (typed text in a create form) freezes browser automation: dismiss it by hand and do not retry. Use Cancel, not Escape, to close dialogs. Never record applicants' or staff names, emails or phone numbers.
 
 ## What was added
 | File | Contents |
@@ -36,7 +66,8 @@ Nothing from the application-flow tests has been run yet. The cases and results 
 
 ## To do next (in order)
 Write all test cases and scripts first. The first Playwright run comes after that, when the user says so.
-1. **Sheet:** paste the three new CSVs into their tabs and delete the 16 old rows from `Application Flow` (see "Sheet tabs"). If the sheet rejects `Blocked` as a Status in `Application Flow`, add `Blocked` to the dropdown and set the 5 cases (`TC-APPLY-003`, `006`, `007`, `TC-E2E-001`, `002`) by hand.
+0. **Start here (2026-12-07):** finish the inventory of the "Inspected only partly" and "Never inspected" modules listed in "Status of the coverage work", then write the numbered CSV (from `14-`) and the spec for each one, in that order, and show the inventory to the user first (rule in `CLAUDE.md`). The five CSVs and the sheet pasting of files `8` and `10` to `13` are not confirmed as pasted into the sheet yet.
+1. **Sheet:** the user said on 2026-12-03 that this item is done (the three CSVs were pasted). Not re-checked. Original text: paste the three new CSVs into their tabs and delete the 16 old rows from `Application Flow` (see "Sheet tabs"). If the sheet rejects `Blocked` as a Status in `Application Flow`, add `Blocked` to the dropdown and set the 5 cases (`TC-APPLY-003`, `006`, `007`, `TC-E2E-001`, `002`) by hand.
 2. **Skipped or not inspected yet (pick up here on another PC):** see "Pickup list" below. `TC-APPPORTAL-004`, `005` and `TC-APPADM-006` are still `Not run`.
    - `7-HR Applications.csv` now has 62 rows (`TC-APPADM-001` to `062`). If the tab already holds `001` to `014`, paste only rows `015` to `062` below them.
 3. **Cases for the rest of the system:** continue writing cases and CSVs for the parts of the system not covered yet. Follow the coverage rule in `CLAUDE.md` (inventory first, then cases). Recommended module order:
