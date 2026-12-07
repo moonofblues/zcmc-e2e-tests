@@ -16,12 +16,15 @@
     "test:journey": "playwright test tests/application-journey.spec.ts",
     "test:ordered": "node scripts/run-ordered.mjs",
     "test:headed": "playwright test --headed",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "sheet:sync": "node scripts/sync-sheet.mjs"
   },
   "license": "ISC",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
+    "csv-parse": "^7.0.3",
+    "googleapis": "^191.0.0",
     "typescript": "^7.0.2"
   }
 }

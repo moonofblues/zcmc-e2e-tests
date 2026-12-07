@@ -1,0 +1,204 @@
+﻿Test case ID,Title,Description,Pre-conditions,Test steps,Expected results,Status,Actual results,Bug Status,Severity,Notes
+TC-JP-001,"Job Posts list opens with title, heading and breadcrumb",Verify the Job Posts list page loads,,"1. Sign in and open the Admin / Staff Portal
+2. Click Job Posts in the sidebar","The page opens at https://recruitment.zcmc.online/admin/job-posts. The browser tab title is 'Job Posts - ZCMC Recruitment Portal', the breadcrumb reads Job Posts > List, the heading is 'Job Posts' and a 'New job posts' button is shown",Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-002,The four status tabs are shown with counts,Verify the status tabs,,"1. Open the Job Posts list
+2. Look at the tabs above the table","The tabs All Job Posts, Published, Unpublished and Filing Closed are shown, each with a count",Passed,"As expected. On 2026-11-20: All 16, Published 0, Unpublished 0, Filing Closed 16 before testing",,,Playwright: admin-job-posts.spec.ts
+TC-JP-003,The table shows the expected columns,Verify the list columns,,"1. Open the Job Posts list
+2. Read the column headings","The columns are Job Position, Place of Assignment, Status, Published Date, Closing Date, No Of Vacancy, Employment Type and Created at",Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-004,A closed post shows the Filing Closed status,Verify the status badge of a closed post,,1. Open the Filing Closed tab,Each post shows a 'Filing Closed' badge with its published date and a closing date in the past,Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-005,Search narrows the list,Verify the search box filters posts,,"1. Open the Job Posts list
+2. Type 'NURSE' in Search",Only posts whose details match 'NURSE' are listed,Not run,,,,Playwright: admin-job-posts.spec.ts. Not tried yet
+TC-JP-006,Filter button opens the filter panel,Verify the table filter,,"1. Open the Job Posts list
+2. Click the Filter button",A filter panel opens and applying a filter changes the list,Not run,,,,Playwright: admin-job-posts.spec.ts. Not tried yet. Update the expected result after seeing the filter fields
+TC-JP-007,Column manager button is available,Verify columns can be shown or hidden,,"1. Open the Job Posts list
+2. Click the Column manager button
+3. Hide a column",The chosen column is hidden from the table,Not run,,,,Playwright: admin-job-posts.spec.ts. Not tried yet
+TC-JP-008,"Page size offers 5, 10, 25 and 50",Verify the per-page choices,,"1. Open the Job Posts list
+2. Open the Per page dropdown","The choices 5, 10, 25 and 50 are listed; the default is 10",Passed,Choices present and default 10. Changing the value was not tried,,,Playwright: admin-job-posts.spec.ts
+TC-JP-009,Pagination shows the result range and Next,Verify paging,,1. Open the Job Posts list with more posts than the page size,The text 'Showing 1 to 10 of N results' and page links with Next are shown,Passed,"As expected (Showing 1 to 10 of 16 results, pages 1 and 2)",,,Playwright: admin-job-posts.spec.ts
+TC-JP-010,Clicking a row opens that post,Verify a row opens its details,,"1. Open the Job Posts list
+2. Click a post row",The post opens at /admin/job-posts/{id},Not run,,,,Playwright: admin-job-posts.spec.ts. Not tried yet. Row links point to /admin/job-posts/{id}
+TC-JP-011,'New job posts' opens the create form,Verify the create button,,"1. Open the Job Posts list
+2. Click 'New job posts'",The Create Job Posts form opens at https://recruitment.zcmc.online/admin/job-posts/create,Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-012,Row actions menu lists View and Edit (no Delete),Verify the row actions,,"1. Open the Unpublished tab
+2. Click the three-dot Actions button on a row","The menu offers View, Edit and Publish. There is no Delete option",Passed,"Menu shows View, Edit and Publish. No Delete. Posts can only be deleted through Bulk actions",,,Playwright: admin-job-posts.spec.ts. Published posts were not checked (expect Unpublish instead of Publish)
+TC-JP-013,Ticking a row enables the bulk actions menu,Verify bulk actions,,"1. Open the Unpublished tab
+2. Tick a row
+3. Click Bulk actions","The menu offers 'Delete selected', 'Publish selected' and 'Unpublish selected'",Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-014,Ticking a row shows the selected count with Select all / Deselect all,Verify row selection,,"1. Open the Unpublished tab
+2. Tick one row",The text '1 record selected' appears with 'Select all N' and 'Deselect all' links,Passed,As expected. After a delete the selected count can stay stale (it said 3 records selected when 2 rows were left),,,Playwright: admin-job-posts.spec.ts
+TC-JP-015,Tab choice is kept in the address,Verify the tab is in the URL,,"1. Open the Job Posts list
+2. Click the Unpublished tab",The address ends with ?tab=unpublished and opening that address shows the Unpublished tab,Passed,As expected (?tab=unpublished and ?tab=published),,,Playwright: admin-job-posts.spec.ts
+TC-JP-016,"Create page opens with Back, Create and Create & Create Another",Verify the create page,,"1. Open the Job Posts list
+2. Click 'New job posts'","The browser tab title is 'Create Job Posts - ZCMC Recruitment Portal'. The buttons Back, Create and 'Create & Create Another' are shown",Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-017,All form fields and sections are shown,Verify the form content,,"1. Open the create form
+2. Scroll through the whole form","Fields: Job Title*, Publication Date, Closing Date Time, Max Applicants (Optional), Salary Grade*, Salary Step*, Monthly Salary*, Description. Sections: Plantilla, Add Job Order (Place of Assignment), Job Qualifications (reference validation, Educational Background, Experiences, Trainings, Eligibility, Competencies, Skills) and File Upload (File requirements)",Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-018,Submitting an empty form shows the required messages,Verify required-field validation,,"1. Open the create form
+2. Click Create without entering anything","The form is not saved. Messages appear: 'The job Title field is required.', 'The salary Grade field is required.', 'The salary Step field is required.', 'The monthly Salary field is required.'. The page stays on /admin/job-posts/create",Passed,As expected. Also showed the file type and file name required messages (see TC-JP-036),,,Playwright: admin-job-posts.spec.ts
+TC-JP-019,Job Title is a searchable list,Verify the job title dropdown,,"1. Open the create form
+2. Click Job Title
+3. Type 'NURSE II'","The list opens in alphabetical order (ACCOUNTANT I, ACCOUNTANT II ...). The search returns NURSE II and NURSE III",Passed,As expected. The search matches part of the name (NURSE II also returns NURSE III),,,Playwright: admin-job-posts.spec.ts
+TC-JP-020,Salary Grade is a searchable list starting at SG 1,Verify the salary grade dropdown,,"1. Open the create form
+2. Click Salary Grade
+3. Type '15'","The list starts at SG 1, SG 2, SG 3 ... and the search shows SG 15",Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-021,Choosing a grade fills Step 1 and the monthly salary,Verify the auto-fill after choosing a grade,,"1. Open the create form
+2. Choose Salary Grade SG 15",Salary Step is set to Step 1 and Monthly Salary is filled in automatically,Passed,SG 15 filled Step 1 and a Monthly Salary of 38413,,,Playwright: admin-job-posts.spec.ts
+TC-JP-022,Changing the step changes the monthly salary correctly,Verify the salary follows the step,,"1. Sign in and open the Admin / Staff Portal, then click Job Posts in the sidebar
+2. Click the New job posts button (https://recruitment.zcmc.online/admin/job-posts/create)
+3. Click Salary Grade and choose SG 15. Salary Step is set to Step 1 and Monthly Salary fills in. Write down the amount
+4. Open Salary Step and choose Step 2. Read Monthly Salary again
+5. Do not click Create. Leave the page and choose Leave on the ""Leave site?"" prompt","At step 3 Salary Step reads Step 1. At step 4 Monthly Salary is higher than at step 3. The amounts follow the salary schedule in force (EO 64 s.2024, third tranche 2026: SG 15 Step 1 42,178 and Step 2 42,594; confirm the tranche with HR / Finance)",Failed,"Fails at step 4: SG 15 Step 1 = 38,413 and Step 2 = 36,997, so the higher step pays 1,416 less. Retested by hand 2026-12-07 on all eight steps of SG 15 and part of SG 16: Step 1 equals the 2024 first tranche amount, Steps 2 to 8 come from an older schedule, and no step matches the 2026 amounts. SG 16 shows the same pattern",Open,Medium,"Playwright: admin-job-posts.spec.ts. Retested 2026-12-07: the test expectation is right, the defect is in the salary data. Verify the fix: for SG 1 to SG 33 every step is higher than the one before and the amounts match the schedule HR / Finance confirm. The sheet already holds the old text of this row: edit it by hand"
+TC-JP-023,Setting a publication date auto-fills the closing date,Verify the closing date rule,,"1. Open the create form
+2. Set Publication Date to a date","Closing Date Time is filled in automatically (11:59:59 PM) with the hint '10 weekdays applied', and Closing Date Time is now marked required",Passed,Publication 11/21/2026 gave Closing 12/07/2026 11:59:59 PM with the hint,,,Playwright: admin-job-posts.spec.ts. The publication date was dropped once when it was entered before the grade was chosen
+TC-JP-024,Max Applicants is optional and takes a whole number,Verify the Max Applicants field,,"1. Open the create form
+2. Type 5 in Max Applicants",The value 5 is accepted. The field can also be left empty,Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-025,Max Applicants rejects a negative number,Verify the lower limit of Max Applicants,,"1. Open the create form (https://recruitment.zcmc.online/admin/job-posts/create) from Job Posts > New job posts
+2. Click the Max Applicants field (a number field, optional)
+3. Type -3 and press Tab
+4. Read the field and look for a message under it
+5. Do not click Create. Leave the page and choose Leave on the ""Leave site?"" prompt","At step 4 the value is rejected or corrected (for example the field keeps 0 or more, or a message says the minimum), and the server refuses it on save",Failed,Fails at step 4: the value -3 stays in the field and no message shows. Not checked whether the server accepts it on save (Create was not clicked),Open,Medium,"Playwright: admin-job-posts.spec.ts. Edge case. Verify the fix: -3 is refused at the field. Then, with the team go-ahead and a PW TEST post, click Create with -3 and confirm the server refuses it too"
+TC-JP-026,Monthly Salary rejects a negative number,Verify the lower limit of Monthly Salary,,"1. Open the create form (https://recruitment.zcmc.online/admin/job-posts/create) from Job Posts > New job posts
+2. Choose Salary Grade SG 15. Monthly Salary fills in (38,413 on 2026-12-07)
+3. Clear Monthly Salary (the last number field in the salary row) and type -5
+4. Press Tab and read the field and look for a message under it
+5. Do not click Create. Leave the page and choose Leave on the ""Leave site?"" prompt","At step 4 the value is rejected or corrected, and the server refuses it on save",Failed,Fails at step 4: the value -5 stays in the field and no message shows. Not checked whether the server accepts it on save (Create was not clicked),Open,Medium,"Playwright: admin-job-posts.spec.ts. Edge case. The salary is also editable by hand, which overrides the grade and step. Verify the fix: -5 is refused at the field and on save"
+TC-JP-027,Description is a rich text editor,Verify the Description toolbar,,"1. Open the create form
+2. Look at the Description field","A toolbar is shown with Bold, Italic, Underline, Strikethrough, subscript, superscript, H2, H3, three alignments, bullet list, numbered list, Undo and Redo",Passed,Toolbar present and typing works. Each button was not tried one by one,,,Playwright: admin-job-posts.spec.ts
+TC-JP-028,Add Place of Assignment adds a row with a grouped list and vacancies,Verify the place of assignment row,,"1. Open the create form
+2. Click 'Add Place of Assignment'
+3. Open the Place of Assignment list","A row appears with Place of Assignment*, Number of Vacancies*, a drag handle and a delete icon. The list is grouped under Divisions (Office of Medical Center Chief, Medical Service, Hospital Operations & Patient Support Service, Nursing Service, Finance Service, Allied Health Professional Services, Test Divisions, Demo ...)",Passed,As expected. The list is searchable,,,Playwright: admin-job-posts.spec.ts
+TC-JP-029,A Place of Assignment row can be removed,Verify the delete icon of a row,,"1. Add a Place of Assignment row
+2. Click the red delete icon",The row is removed,Not run,,,,Playwright: admin-job-posts.spec.ts. Not tried yet
+TC-JP-030,Plantilla list loads UMIS plantilla numbers,Verify the Plantilla dropdown,,"1. Open the create form
+2. Click Select Plantilla Numbers",'Loading...' is shown for a few seconds and then the plantilla numbers load (for example UMIS-NURSE-II-0006),Passed,As expected. The list takes about 3 seconds. The field is optional,,,Playwright: admin-job-posts.spec.ts. Plantilla numbers come from UMIS
+TC-JP-031,Reference validation modal lists education and civil service options,Verify the reference validation modal,,"1. Open the create form
+2. Click 'Add reference validation'
+3. Open both dropdowns","The modal 'Add reference validation' shows Educational Background Level (Elementary, Secondary, Vocational/Trade Course, College, Graduate Studies) and Civil Service Eligibility (Career Service Professional (Second Level), Career Service Sub-Professional (First Level), PRC Board Passer, Bar Exam Passer, PD 907 (Honor Graduate) ...). The note says applications without the preselected references are rejected automatically",Passed,As expected. Both fields allow several selections. Each list takes a few seconds to load,,,Playwright: admin-job-posts.spec.ts
+TC-JP-032,Submitting a reference validation shows the pre-filled panel,Verify the reference validation result,,"1. Open the reference validation modal
+2. Choose College and Career Service Professional (Second Level)
+3. Click Submit",A 'Filters Applied' message appears and a green 'Pre-filled Reference Validation' panel shows the Educational Background and Eligibility,Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-033,Escape closes the reference validation modal without adding anything,Verify Escape on the modal,,"1. Open the reference validation modal
+2. Press Escape",The modal closes and the text 'No reference validation criteria currently set' stays,Passed,The whole modal closes (Escape does not only close an open dropdown),,,Playwright: admin-job-posts.spec.ts
+TC-JP-034,The six qualification editors accept text,Verify the qualification fields,,"1. Open the create form
+2. Type in Educational Background, Experiences, Trainings, Eligibility, Competencies and Skills",Each field is a rich text editor and keeps what is typed,Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-035,File type list offers four types,Verify the file requirement types,,"1. Open the create form
+2. In File requirements, open Select file type","The list shows Application Letter, Diploma, Personal Data Sheet and Work Experience Sheet",Passed,As expected. The list order is not the same each time,,,Playwright: admin-job-posts.spec.ts
+TC-JP-036,A file requirement needs a file type and a file name format,Verify required validation of the file row,,"1. Open the create form
+2. Click Create with the file requirement row empty",The messages 'The file type field is required.' and 'The file name field is required.' appear,Passed,As expected,,,Playwright: admin-job-posts.spec.ts
+TC-JP-037,Sample attachment states the accepted types and size,Verify the sample attachment area,,"1. Open the create form
+2. Look under Sample Attachment
+3. Add a small PDF","The text 'Accepted: PDF, JPG, PNG, DOC, DOCX | Max: 5MB' is shown and a PDF uploads ('Upload complete')",Passed,A PDF uploaded fine. Other types and the size limit were not tried,,,Playwright: admin-job-posts.spec.ts
+TC-JP-038,An oversized or wrong-type sample attachment is rejected,Verify the file limits,,"1. Add a file over 5 MB
+2. Add a .exe or .txt file",Both files are rejected with a clear message,Not run,,,,Playwright: admin-job-posts.spec.ts. Manual. Not tried yet
+TC-JP-039,'Add to file requirements' adds another row,Verify adding a second file requirement,,1. Click 'Add to file requirements',"A second row with File Type, File Name Format and Sample Attachment appears",Not run,,,,Playwright: admin-job-posts.spec.ts. Not tried yet
+TC-JP-040,Back returns to the list without saving,Verify the Back button,,"1. Open the create form
+2. Type something
+3. Click Back",The list opens and nothing is saved,Not run,,,,Playwright: admin-job-posts.spec.ts. Not tried yet. Check whether a warning about unsaved changes appears
+TC-JP-041,A closing date before the publication date is rejected,Verify the date order rule,,"1. Set a Publication Date
+2. Change Closing Date Time to an earlier date
+3. Click Create",An error is shown on the closing date and nothing is saved,Not run,,,,"Playwright: admin-job-posts.spec.ts. Manual. Edge case, not tried yet"
+TC-JP-042,A past publication date is handled,Verify a publication date in the past,,"1. Set Publication Date to a past date
+2. Complete the form and click Create","Behavior to confirm: the post is rejected, or it is published at once",Not run,,,,"Playwright: admin-job-posts.spec.ts. Manual. Edge case, not tried yet"
+TC-JP-043,Required messages clear once the fields are filled,Verify validation messages update,,"1. Open the create form (https://recruitment.zcmc.online/admin/job-posts/create) from Job Posts > New job posts
+2. Click Create without typing anything (nothing is saved because required fields are empty). Red required messages show under Job Title, Salary Grade, Salary Step and Monthly Salary
+3. Choose Job Title NURSE II, then Salary Grade SG 15 (Step 1 and the salary fill in)
+4. Read the red messages again
+5. Leave the page and choose Leave on the ""Leave site?"" prompt",At step 4 the red 'required' messages under the four filled fields have disappeared,Failed,"Fails at step 4: the messages stay under Job Title, Salary Grade, Salary Step and Monthly Salary although they are filled. They cleared only after Publication Date was set",Open,Low,Playwright: admin-job-posts.spec.ts. Verify the fix: each message goes away as soon as its field is filled
+TC-JP-044,No stray script text is shown at the bottom of the form,Verify the form page has no leaked code,,"1. Open the create form (https://recruitment.zcmc.online/admin/job-posts/create) from Job Posts > New job posts and wait until it has fully loaded
+2. Scroll to the very bottom, below the last section",Only the form is shown,Failed,Fails at step 2: raw JavaScript text ('const response = await fetch(fileUrl ...') is shown below the form once the page has loaded,Open,Low,"Playwright: admin-job-posts.spec.ts. Same defect as TC-APPLY-008, TC-APPADM-060 and TC-APPPORTAL-008. Verify the fix: Ctrl+F for 'fetch(fileUrl' finds nothing"
+TC-JP-045,"A valid post is created, shows a success message and lands under Unpublished",Verify the happy path of creating a post,,"1. Open the create form
+2. Job Title NURSE II, Salary Grade SG 15 (Step 1 and salary fill in), Publication Date tomorrow (closing date fills in), Max Applicants 5
+3. Description and the six qualification fields: 'PW TEST ...'
+4. Add Place of Assignment: Test Divisions, 1 vacancy
+5. Add reference validation: College and Career Service Professional (Second Level)
+6. File requirement: Personal Data Sheet, format PDS_LastName_FirstName, a small PDF
+7. Click Create",A 'Job Post Created' message says 'The job post has been created successfully.'. The list opens and the post appears under Unpublished with its publication date and closing date,Passed,"As expected. The post showed as NURSE II, Test Divisions, Unpublished, Nov 21 2026 to Dec 7 2026 11:59 PM, 1 vacancy",,,Playwright: admin-job-posts.spec.ts. Writes a real post: run with ALLOW_JOB_POST_WRITES=1 and delete it afterwards. Plantilla was left empty
+TC-JP-046,A failed save leaves no partial post behind,Verify an error does not leave half-saved posts,,"1. Open Job Posts and note the posts under the Unpublished tab
+2. Open the create form (https://recruitment.zcmc.online/admin/job-posts/create) and fill it as in TC-JP-045 with PW TEST data
+3. Click Create at a moment when the server answers with an error (HTTP 500, red message 'An error occurred. Please try again later.'). A developer must force the error on a test copy: it cannot be produced on demand on the live site
+4. Open the Unpublished tab again and compare with step 1",No new post is created when the save fails: the Unpublished tab shows the same posts as at step 1,Failed,Fails at step 4 (seen 2026-11-20 when the Create button was broken): Create returned HTTP 500 and three NURSE II posts were left with no place of assignment and dates NOT SET,Open,High,"Playwright: admin-job-posts.spec.ts. Manual, not repeatable on the live site. The developer fixed the Create button the same day. Verify the fix: force a failing save on a test copy and confirm no half-saved post (no place of assignment, dates NOT SET) is left. Delete the three leftover NURSE II posts if they are still there"
+TC-JP-047,Bulk delete removes the selected post,Verify deleting a post,,"1. Open the Unpublished tab
+2. Tick a PW TEST post
+3. Bulk actions > Delete selected
+4. Click Delete",The selected post is removed from the list and the counts go down,Passed,The post was deleted. The list updates a few seconds after the click,,,Playwright: admin-job-posts.spec.ts. Writes: run with ALLOW_JOB_POST_WRITES=1
+TC-JP-048,Bulk delete does not show a false error,Verify the message after a delete,,"1. Open Job Posts and click the Unpublished tab. A PW TEST post must exist (create one as in TC-JP-045)
+2. Tick the checkbox of that PW TEST post only
+3. Click Bulk actions > Delete selected. A dialog 'Delete selected Job Posts' opens
+4. Click Delete
+5. Watch the top right corner and the dialog for 5 seconds, then reload the page","At step 5 a success message shows, no error shows, the dialog closes by itself and the post is gone after the reload",Failed,"Fails at step 5 (3 of 3 attempts): a red 'An error occurred. Please try again later.' message shows and the dialog stays open until it is closed, but the post is deleted",Open,Medium,"Playwright: admin-job-posts.spec.ts. Writes: run with ALLOW_JOB_POST_WRITES=1. Verify the fix: success message, dialog closes, no red message"
+TC-JP-049,Delete asks for confirmation first,Verify the delete confirmation,,"1. Tick a post
+2. Bulk actions > Delete selected",A dialog 'Delete selected Job Posts' asks 'Are you sure you would like to do this?' with Cancel and Delete. Cancel keeps the post,Passed,As expected. Cancel was used and the posts stayed,,,Playwright: admin-job-posts.spec.ts. Covered inside TC-JP-047
+TC-JP-050,A new post gets the intended employment type,Verify the Employment Type of a new post,,"1. Create a post
+2. Read Employment Type in the list",The employment type matches what the team expects,Not run,"The form has no employment type field, but the new post shows 'Job Order' (older posts show Permanent Full-time or Temporary)",,,Playwright: admin-job-posts.spec.ts. Manual. Confirm with the team whether Job Order is the intended default before logging a bug
+TC-JP-051,Publish selected and Unpublish selected change the status,Verify publishing,,"1. Tick an unpublished post
+2. Bulk actions > Publish selected
+3. Then Unpublish selected",The post moves to Published and back to Unpublished,Passed,"Publish and Unpublish both work from the row Actions menu (see TC-JP-055 to TC-JP-062). The bulk Publish selected and Unpublish selected were not tried (TC-JP-071, TC-JP-072)",,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1"
+TC-JP-052,Edit changes an existing post,Verify editing a post,,"1. Open a PW TEST post
+2. Click Edit
+3. Change the vacancies and save",The change is saved and shown in the list,Passed,Edit opens the post pre-filled and Save changes updates it (see TC-JP-063 to TC-JP-066). Max Applicants was changed from 5 to 8; the new value was not re-opened to confirm,,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1"
+TC-JP-053,View shows the full post details,Verify the post details page,,1. Click View on a post,"The full post is shown: title, dates, salary, description, qualifications and file requirements",Passed,"View shows the title, status, employment type, salary grade, monthly salary, place of assignment, published date, deadline, description, qualifications, reference validation and file requirements. Max Applicants is not shown and Skills shows N/A (see TC-JP-066, TC-JP-067)",,,Playwright: admin-job-posts.spec.ts
+TC-JP-054,A published post appears on the public /jobs page,Verify a published post is visible to applicants,,"1. Publish a PW TEST post with a publication date of today or earlier
+2. Open https://recruitment.zcmc.online/jobs",The post is listed and can be opened,Passed,"A post published with today's date appeared on /jobs ('2 jobs found') and was gone after Unpublish ('1 job found') (see TC-JP-058, TC-JP-061)",,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. The post was visible to real applicants for a few minutes"
+TC-JP-055,"The Publish dialog asks for a published date, number of days and closing time",Verify the Publish dialog,,"1. Open the Unpublished tab
+2. Click the three-dot Actions button of a post
+3. Click Publish","A dialog 'Publish Job Post - Are you sure you would like to do this?' shows Published date (today by default), Days from Published date (10) and Closing Time (11:59:59 PM) with Cancel and Confirm",Passed,As expected,,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1"
+TC-JP-056,Publishing with today's date moves the post to Published with a closing date,Verify publishing a post now,,"1. Open the Publish dialog of an unpublished post
+2. Keep the defaults (today, 10 days, 11:59:59 PM)
+3. Click Confirm
+4. Open the Published tab",A message 'Job Post Published - The job posting has been published successfully.' appears. The post is listed under Published with today as the published date and a closing date 10 weekdays later at 11:59 PM,Passed,Published Nov 20 2026 with a closing date of Dec 4 2026 11:59 PM (10 weekdays later). The Published tab shows the post after a reload,,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1"
+TC-JP-057,Publishing with a future date keeps the post under Unpublished until that date,Verify publishing with a date in the future,,"1. Open the Publish dialog of an unpublished post
+2. Change Published date to a future date
+3. Click Confirm
+4. Open the Unpublished tab","The post keeps the chosen published date and closing date. Behavior to confirm: it stays Unpublished until the date arrives, or a Scheduled status is shown",Passed,"A success message appeared. The post stayed under Unpublished with Published date Nov 25 2026 and closing Dec 9 2026. There is no 'Scheduled' status, and its Actions menu still offers Publish",,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. To confirm with the team: is staying Unpublished until the date intended?"
+TC-JP-058,A published post appears on the public /jobs page,Verify a published post is visible to applicants,,"1. Publish a PW TEST post with today as the published date
+2. Open https://recruitment.zcmc.online/jobs","The post is listed (title, place of assignment, employment type, salary grade and amount, deadline) and the count includes it",Passed,"The page said '2 jobs found' and listed ATTORNEY I and NURSE II (Test Divisions, Job Order, SG 15 - 38,413.00, Deadline December 4, 2026)",,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. The post was visible to real applicants for a few minutes"
+TC-JP-059,"A published post's Actions menu offers View, Edit, Publish, Unpublish and Close",Verify the row actions of a published post,,"1. Open https://recruitment.zcmc.online/admin/job-posts. A published PW TEST post must exist (publish one as in TC-JP-056)
+2. Click the Published tab
+3. Click the three-dot Actions button at the end of that post row
+4. Read the menu items","At step 4 the menu offers View, Edit, Unpublish and Close. Publish is not offered because the post is already published",Failed,"Fails at step 4: the menu shows View, Edit, Publish, Unpublish and Close. Publish is still offered on an already published post",Open,Low,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. Confirm with the team whether Publish is meant to stay (for example to change the dates). Verify the fix: no Publish item on a published post, and it is back after Unpublish"
+TC-JP-060,Unpublish asks for confirmation and shows a success message,Verify unpublishing a post,,"1. Open the Published tab
+2. Actions > Unpublish
+3. Click Confirm","A dialog 'Unpublish - Are you sure you would like to do this?' appears. After Confirm, a message 'Job Post Unpublished - The job posting has been unpublished successfully.' appears",Passed,As expected. The row stayed on the Published tab until the page was reloaded,,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1"
+TC-JP-061,An unpublished post is removed from the public /jobs page,Verify an unpublished post is hidden from applicants,,"1. Unpublish the post
+2. Open https://recruitment.zcmc.online/jobs",The post is no longer listed and the count goes down,Passed,The page changed from '2 jobs found' to '1 job found',,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1"
+TC-JP-062,An unpublished post keeps its published and closing dates,Verify the dates after Unpublish,,"1. Unpublish a published post
+2. Open the Unpublished tab and read the dates","Behavior to confirm: the dates are kept so the post can be published again, or they are cleared on purpose",Passed,"Published date and Closing date both show NOT SET after Unpublish (they were Nov 20 and Dec 4 before). Seen, not judged",,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. Confirm with the team whether clearing the dates is intended. Publishing again asks for the dates anyway"
+TC-JP-063,Edit opens the post with its saved values filled in,Verify the edit form,,"1. Actions > Edit on a post
+2. Look at the form","The page opens at /admin/job-posts/{id}/edit with the tab title 'Edit job posts - ZCMC Recruitment Portal'. The heading is 'Update Job Posting' with Back, View and Save changes. All saved values are filled in, including the reference validation",Passed,"As expected (Job Title, dates, Max Applicants 5, salary, description, place of assignment, qualifications, reference validation and file requirement were all pre-filled)",,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1"
+TC-JP-064,"Save changes updates the post, shows a message and returns to the list",Verify saving an edit,,"1. Open Edit on a post
+2. Change Max Applicants from 5 to 8
+3. Click Save changes",A message 'Job Post Updated - The job post has been updated successfully.' appears and the Job Posts list opens,Passed,As expected. The new value 8 was not re-opened to confirm it was stored,,,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1"
+TC-JP-065,The edit form matches the create form,Verify nothing is missing from the edit form,,"1. Open https://recruitment.zcmc.online/admin/job-posts/create and write down the sections (including Plantilla, Place of Assignment and the file requirement)
+2. Create a PW TEST post as in TC-JP-045 with a small PDF as the file requirement (writes a real post), then open Actions > Edit on it
+3. Compare the sections of the Edit form with step 1
+4. Read the file name of the saved attachment","At step 3 the same sections are shown, including Plantilla. At step 4 the attachment keeps the name it was uploaded with",Failed,Fails at steps 3 and 4: the edit form has no Plantilla section (it says 'Manage Place of Assignments' only) and the saved sample attachment shows a generated file name (01M7VTWKJG694V8TNMMV95VQ1G.pdf) instead of the original,Open,Low,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. Confirm with the team whether the missing Plantilla section is intended. Verify the fix: same sections on both forms and the original file name on Edit"
+TC-JP-066,All six qualification fields are saved and shown,Verify the qualification fields are stored,,"1. Open https://recruitment.zcmc.online/admin/job-posts/create
+2. Type 'PW TEST Educational Background', 'PW TEST Experiences', 'PW TEST Trainings', 'PW TEST Eligibility', 'PW TEST Competencies' and 'PW TEST Skills' in the six qualification fields. Fill the rest as in TC-JP-045
+3. Before clicking Create, scroll back and check that Skills still holds its text
+4. Click Create, then use Actions > View on the new post and read the six values
+5. Use Actions > Edit and read the six fields again",At steps 4 and 5 all six values are shown on both pages,Failed,"Fails at steps 4 and 5: Skills shows 'N/A' on View and is empty on Edit. The other five fields were saved. Skills was typed in the create form but was not re-checked before saving, so this needs one more run (with step 3) to rule out a typing miss",Open,Medium,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. Re-test once more with step 3 before reporting. Verify the fix: Skills shows on View and Edit"
+TC-JP-067,The View page shows Max Applicants,Verify the View page is complete,,"1. Create a PW TEST post as in TC-JP-045 with Max Applicants 5 (writes a real post)
+2. On https://recruitment.zcmc.online/admin/job-posts open Actions > View on it
+3. Look for Max Applicants among the details
+4. Open Actions > Edit and read Max Applicants",At step 3 Max Applicants (5) is shown with the other details,Failed,"Fails at step 3: Max Applicants is not shown on the View page, although the Edit form shows 5 at step 4",Open,Low,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. Verify the fix: View shows Max Applicants 5"
+TC-JP-068,The public job card shows the job description,Verify what applicants read on the card,,"1. Create a PW TEST post as in TC-JP-045 with Description 'PW TEST posting for QA' and Educational Background ""PW TEST education: Bachelor's degree.""
+2. Publish it with today's date (Actions > Publish > Confirm)
+3. Open https://recruitment.zcmc.online/jobs and find the card of the post
+4. Read the text under the title
+5. Unpublish the post when done (it is visible to real applicants while published)",At step 4 the card shows the job description (PW TEST posting for QA),Failed,Fails at step 4: the card showed the Educational Background text ('PW TEST education: Bachelor's degree.') instead of the Description,Open,Low,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. Confirm with the team which field the card should show. Verify the fix: the card shows the field the team chose"
+TC-JP-069,"Tab counts refresh after a publish, unpublish or delete",Verify the tab badges stay correct,,"1. Open https://recruitment.zcmc.online/admin/job-posts and write down the badges on All Job Posts, Published, Unpublished and Filing Closed
+2. Use Actions > Publish (or Unpublish) on a PW TEST post, or delete a PW TEST post with Bulk actions > Delete selected
+3. Without reloading, read the badges and count the rows of the open tab
+4. Reload the page and read them again",At step 3 the badges already match the rows and the change of step 2,Failed,Fails at step 3: the badges kept the old numbers until the reload of step 4 (for example Published 2 while the list showed 1 row; All Job Posts stayed 20 right after a delete),Open,Low,"Playwright: admin-job-posts.spec.ts. Creates, publishes and deletes a real PW TEST post: run with ALLOW_JOB_POST_WRITES=1. Manual. Verify the fix: the badges change at once without a reload"
+TC-JP-070,Close marks a post as Filing Closed,Verify the Close action,,"1. Open the Published tab
+2. Actions > Close",The post moves to the Filing Closed tab and no longer appears on /jobs,Not run,,,,Playwright: admin-job-posts.spec.ts. Manual. Not tried yet
+TC-JP-071,Publish selected publishes several posts at once,Verify the bulk publish,,"1. Tick two unpublished posts
+2. Bulk actions > Publish selected",Both posts are published (or a dialog asks for the dates first),Not run,,,,Playwright: admin-job-posts.spec.ts. Manual. Not tried yet
+TC-JP-072,Unpublish selected unpublishes several posts at once,Verify the bulk unpublish,,"1. Tick two published posts
+2. Bulk actions > Unpublish selected",Both posts are unpublished and leave /jobs,Not run,,,,Playwright: admin-job-posts.spec.ts. Manual. Not tried yet
+TC-JP-073,The edit form rejects a cleared required field,Verify validation on Edit,,"1. Open Edit on a post
+2. Clear Closing Date Time or Monthly Salary
+3. Click Save changes",The post is not saved and a required message is shown,Not run,,,,Playwright: admin-job-posts.spec.ts. Manual. Not tried yet
+TC-JP-074,Back and View on the edit form leave without saving,Verify the edit form buttons,,"1. Open Edit on a post
+2. Change a value
+3. Click Back (and again with View)",The page closes without saving the change,Not run,,,,Playwright: admin-job-posts.spec.ts. Manual. Not tried yet

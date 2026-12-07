@@ -3,6 +3,7 @@ playwright-report/
 ci-results.json
 .env
 admin-state.json
+google-service-account.json
 .auth/
 
 # Claude Code skills are large: restored from skills-lock.json by scripts/restore-skills.mjs (see CLAUDE.md).
