@@ -70,6 +70,7 @@ The numbers match the CSV files in `test-cases/`. The order follows the user jou
 | 12 | `sms-templates.spec.ts` | `12-Sms Templates.csv` | `npx playwright test tests/sms-templates.spec.ts` |
 | 13 | `action-logs.spec.ts` | `13-Action Logs.csv` | `npx playwright test tests/action-logs.spec.ts` |
 
+- `npm run test:ordered` runs steps 1 to 13 in this order (each step is its own Playwright call, because Playwright sorts file arguments alphabetically). It keeps going after a failed step and prints a PASS/FAIL summary. Options: `-- --stop` stops at the first failed step, `-- --from 6` starts at step 6, `-- --list` only prints the steps and runs nothing. It never sets the write flags.
 - Steps 6 to 13 need `ADMIN_STORAGE_STATE`. Steps 1 to 3 need nothing, so they are the best first run.
 - The specs that write (`admin-job-posts.spec.ts` with `ALLOW_JOB_POST_WRITES=1`, `application-journey.spec.ts`, the full registration) are not in this list. Run them last and only when you decide to.
 - The saved login is a server-side module session: never run two of the admin specs at the same time, and do not open the site in another browser with the same login while a spec runs.
